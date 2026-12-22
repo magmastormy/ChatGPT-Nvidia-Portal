@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT–NVIDIA Gateway</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div>
+        <h1 class="title">GPT–NVIDIA <span class="title-dim">Gateway</span></h1>
+        <p class="subtitle">ChatGPT Desktop &rarr; NVIDIA API</p>
+      </div>
+      <div class="header-badges">
+        <button id="tomlPillBtn" class="toml-pill" title="Toggle .codex/config.toml default model_provider">
+          <span class="toml-pill-dot"></span>
+          <span id="tomlPillText">toml: OpenAI</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="status-text" id="statusText">Stopped</span>
+      <button class="url-chip" id="urlChip" title="Copy endpoint URL">127.0.0.1:5800/v1</button>
+    </div>
+
+    <div id="tomlBanner" class="toml-banner" hidden>
+      <div class="toml-banner-text">
+        <strong>.codex/config.toml:</strong>
+        <code>model_provider = "nvidia"</code> is active (new local threads route to <code>127.0.0.1:5800</code>). Restart ChatGPT Desktop after switching.
+      </div>
+      <button id="restoreOpenaiBtn" class="btn btn-toml">Switch to OpenAI</button>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label class="field-label" for="modelInput">Model</label>
+        <div class="field-row">
+          <input
+            type="text"
+            id="modelInput"
+            value="nvidia/nemotron-3.5-lightning-30b-a3b"
+            placeholder="Model ID"
+            spellcheck="false"
+            autocomplete="off"
+            list="modelList"
+          />
+          <datalist id="modelList"></datalist>
+          <button id="refreshModelsBtn" class="icon-btn" title="Reload model list">&#8635;</button>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="toggle" title="Disable upstream reasoning for faster responses">
+          <input type="checkbox" id="fastModeToggle" checked />
+          <span>Fast</span>
+        </label>
+        <button id="defaultBtn" class="btn btn-ghost" title="Save this model as the default">Set default</button>
+        <button id="startBtn" class="btn btn-primary">Start</button>
+        <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+    <section class="log-panel">
+      <div class="log-head">
+        <div class="log-head-left">
+          <h2 class="log-title">Requests</h2>
+          <div class="log-filters" role="tablist" aria-label="Filter requests">
+            <button id="filterAllBtn" class="filter-btn active" role="tab" aria-selected="true">All</button>
+            <button id="filterErrBtn" class="filter-btn" role="tab" aria-selected="false">
+              Errors <span id="errCountBadge" class="err-badge" hidden>0</span>
+            </button>
+          </div>
+        </div>
+        <div class="log-head-right">
+          <span class="log-hint" id="logHint"></span>
+          <button id="clearViewBtn" class="clear-btn" title="Hide older log entries from view">Clear</button>
+        </div>
+      </div>
+      <div id="logContainer" class="log-container" aria-label="Request log"></div>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

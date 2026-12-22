@@ -1,0 +1,30 @@
+{
+  "$schema": "https://api.tauri.app/xsd/tauri-config-2.x.x",
+  "productName": "GPT-NVIDIA Gateway",
+  "version": "0.1.0",
+  "identifier": "com.gptnvidia.gateway",
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "GPT-NVIDIA Gateway",
+        "width": 900,
+        "height": 780,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "build": {
+    "frontend-dist": "../src"
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "shortDescription": "ChatGPT Desktop -> NVIDIA API gateway",
+    "longDescription": "Minimal local desktop gateway bridging ChatGPT Desktop OpenAI-compatible provider to NVIDIA build.nvidia.com"
+  }
+}
